@@ -1,0 +1,2 @@
+// made by testing/icons.mjs
+export const ICON = {"spade":0,"sword":1,"falchion":2,"warsword":3,"maul":4,"bellhammer":5,"pike":6,"glaive":7,"sickles":8,"hooks":9,"lampstaff":10,"censer":11,"crosier":12,"lantern":13,"storm":14,"votive":15,"hood":16,"cowl":17,"kettle":18,"mask":19,"coat":20,"oxhide":21,"mail":22,"plate":23,"gloves":24,"grips":25,"boots":26,"treads":27,"rope":28,"strap":29,"girdle":30,"bandolier":31,"ring":32,"charm":33,"flask":34,"vial":35,"coins":36}, ICOLS = 8, ISIZE = 128;

@@ -18,17 +18,20 @@ A dark action game seen from above, with loot: cut through the walking dead, fin
 
 ## Controls
 
-| | Keyboard and mouse | Touch |
-| --- | --- | --- |
-| Walk | W A S D, or hold the mouse | left thumb, anywhere |
-| Strike | left button (you can change what it does) | the weapon button, held |
-| Rites (your spells) | right button, Q E R | their buttons |
-| Roll | Space | the roll button |
-| Drink: life, Anima | 1, 2 | the flasks |
-| Pick up, open, talk | F | tap what's shown |
-| Bag, rites, map | I, K, M | their buttons |
-| Menu | P or Esc | the button with three bars |
-| Full screen | V | the button by the map |
+| | Keyboard and mouse | Touch | Controller |
+| --- | --- | --- | --- |
+| Walk | W A S D, or hold the mouse | left thumb, anywhere | left stick |
+| Aim | the mouse | by itself | right stick, or by itself |
+| Strike | left button (you can change what it does) | the weapon button, held | RT |
+| Rites (your spells) | right button, Q E R | their buttons | LT, X, Y, RB |
+| Roll | Space | the roll button | B |
+| Drink: life, Anima | 1, 2 | the flasks | LB, D-pad down |
+| Pick up, open, talk | F | tap what's shown | A |
+| Bag, rites, map | I, K, M | their buttons | D-pad right, D-pad left, View |
+| Menu | P or Esc | the button with three bars | Menu |
+| Full screen | V | the button by the map | |
+
+A controller works on every page, with its buttons drawn in the game. Press the Menu button to give any of them another job.
 
 It needs WebGL 2, which any recent Chrome, Safari, Edge or Firefox has. The first visit downloads about 20 MB before the title, and the rest comes as you go.
 

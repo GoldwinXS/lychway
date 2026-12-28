@@ -1,12 +1,12 @@
 // The four who were buried here. What each wears, starts with, and can learn. The loot, the rites and the page all read it.
-import { PATHS, BASIC, whereIs } from './paths.js';
+import { PATHS, FIRST, whereIs } from './paths.js';
 export const CLASSES = {
   bell: { dye: [.90, .95, 1.10], n: 'Knight', w: 'maul', b: 'maul', m: 'cls_bell', sh: 'cls_spaul', B: [1.15, 1.01, 1.12], lean: [.02, -.02], base: [.86, .72, .64], turn: .95, fx: [1.18, .62, .20], c: '#d8a24c', art: 'toll', say: 'You cast the bells. Now you hit like one.', does: 'Walks into the crowd and does not fall. Every heavy blow stuns.', how: [['life', 'Hard to kill'], ['atk', 'Slow, huge blows'], ['quick', 'Slowest', 1]], hood: [.46, .36, .30], coat: [.78, .52, .38], pass: 'Heavy blows stun' },
   crow: { dye: [.42, .49, .68], n: 'Reaver', w: 'sickles', b: 'sickles', m: 'cls_crow', B: [.90, .95, .94], lean: [.20, -.16], base: [.58, .62, .80], turn: .25, fx: [.44, .45, .50], c: '#8fa3cc', art: 'feathers', say: 'You picked over the dead. They remember.', does: 'In and out before they turn round. Your roll cuts what it passes through.', how: [['quick', 'Very fast'], ['true', 'Often strikes deadly'], ['life', 'Easily killed', 1]], hood: [.30, .34, .50], coat: [.42, .46, .66], pass: 'Rolling cuts' },
   lamp: { n: 'Pyromancer', w: 'staff', b: 'lampstaff', m: 'cls_lamp', B: [.95, 1.07, .95], lean: [-.05, .04], base: [.86, .74, .64], turn: .45, fx: [2.0, .62, .12], c: '#f0a848', art: 'brand', say: 'You kept the lights on this road. All of them.', does: 'Stays back and burns them. Every spell costs Anima, so carry a flask of it.', how: [['oil', 'Throws fire from afar'], ['true', 'Burns whole crowds'], ['life', 'Easily killed', 1]], hood: [.60, .50, .38], coat: [.46, .25, .22], pass: 'Anima returns fast' },
   sexton: { n: 'Gravedigger', w: 'spear', b: 'pike', m: 'cls_sexton', B: [.98, .99, 1.0], lean: [.26, -.20], base: [.72, .84, .72], turn: -.85, fx: [1.02, .98, .72], c: '#a9c08a', art: 'raise', say: 'You dug the graves. The dead owe you a favour.', does: 'Never fights alone. One of the dead always walks with you, and you can raise more.', how: [['skull', 'The dead fight for you'], ['atk', 'Long reach'], ['life', 'Weaker alone', 1]], hood: [.46, .47, .42], coat: [.50, .54, .52], pass: 'One of the dead follows you' },
 };
-for (const c in CLASSES) { CLASSES[c].rites = PATHS[c].flatMap(p => p.a); CLASSES[c].basic = BASIC[c]; }
+for (const c in CLASSES) { CLASSES[c].rites = PATHS[c].flatMap(p => p.a); CLASSES[c].basic = FIRST[c]; }
 for (const [c, l] of [['bell', ['toll', 'rush', 'reap', 'chain']], ['crow', ['feathers', 'reap', 'drop', 'chain']], ['lamp', ['cinder', 'brand', 'flare', 'wisps']], ['sexton', ['nail', 'raise', 'spears', 'grasp']]]) CLASSES[c].first = l;
 export const ORDER = ['bell', 'crow', 'lamp', 'sexton'];
 const OLD = { reap: 2, brand: 2, spears: 2, toll: 3, flare: 3, raise: 3, rush: 5, wisps: 5, grasp: 5, chain: 7, pyre: 7, shroud: 7 };

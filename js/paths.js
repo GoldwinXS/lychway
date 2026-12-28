@@ -6,10 +6,12 @@ export const PATHS = {
   lamp: [{ n: 'Pitch', t: 'Set the ground alight', a: ['brand', 'ditch', 'pyre'], v: 'slowburn', z: 'wildfire' }, { n: 'Glass', t: 'Aim it and let go', a: ['flare', 'lance', 'snuff'], v: 'widewick', z: 'overflow' }, { n: 'Tallow', t: 'Let the candles do it', a: ['wisps', 'saint', 'noon'], v: 'softwax', z: 'oneeach' }],
   sexton: [{ n: 'The Host', t: 'An army of the dead', a: ['raise', 'order', 'unburied'], v: 'muster', z: 'host' }, { n: 'Bones', t: 'Do your own killing', a: ['spears', 'cage', 'shroud'], v: 'marrow', z: 'splinters' }, { n: 'The Grave', t: 'Hold them, sour them, eat them', a: ['grasp', 'sour', 'supper'], v: 'coldground', z: 'opengraves' }],
 };
-// the first spell of the two who throw things: known from the start at rank 1, on no path. The other two begin with what is in their hands
+// the first spell of the two who throw things: known from the start at rank 1, on no path. 
 export const BASIC = { lamp: 'cinder', sexton: 'nail' };
+// the one skill each of the four knows from the first minute, its first rank a gift. The other two have theirs on a path of their own
+export const FIRST = { bell: 'toll', crow: 'feathers', ...BASIC };
 // what they can do that was learned, the first rite not counted
-export const learnedN = C => Object.keys(C.sk).filter(k => C.sk[k] && k !== BASIC[C.cls]).length;
+export const learnedN = C => Object.keys(C.sk).filter(k => C.sk[k] && k !== FIRST[C.cls]).length;
 // vows. s: what each rank adds to the sums; the last ones do something of their own
 export const VOWS = {
   resonance: { n: 'Resonance', t: 'The stunned and the held take $% more harm from you.', s: { stunX: 10 } }, thickhide: { n: 'Thick Hide', t: '+$ armour and +16 life for every rank.', s: { armour: 14, life: 16 } }, heavyhand: { n: 'Heavy Hand', t: 'Your weapon does $% more harm.', s: { might: 8 } },
@@ -37,7 +39,7 @@ export const FORK = {
   brand: ['heavy', 'One pool, burning half as hard again'], ditch: ['swift', 'Ready again in half the time'], pyre: ['drain', 'Everyone it burns mends you'], flare: ['cheap', 'Costs less than half the Anima'], lance: ['crit', 'Critical a quarter more often'], snuff: ['swift', 'Ready again in half the time'], wisps: ['heavy', 'Three, but they burn half as hard again'], saint: ['heavy', 'One, but its fire is half as strong again'], noon: ['heavy', 'No wider, but it burns half as hard again'],
   raise: ['stout', 'Two, but twice as hard to put down'], order: ['swift', 'Ready again in half the time'], unburied: ['heavy', 'Three, but they hit half as hard again'], spears: ['heavy', 'One line, half as hard again'], cage: ['mark', 'Whoever is inside takes a fifth more harm for 4 seconds'], grasp: ['drain', 'The held feed you while they struggle'], sour: ['drain', 'Mends you for every one that stands in it'], supper: ['feed', 'Your dead eat too, and are made whole'],
 };
-const LV = [2, 4, 8], WHERE = {}; for (const c in PATHS) { WHERE[c] = {}; PATHS[c].forEach((p, i) => { p.a.forEach((k, j) => { WHERE[c][k] = { p: i, lv: LV[j], max: 5 }; }); WHERE[c][p.v] = { p: i, lv: 3, max: 3 }; WHERE[c][p.z] = { p: i, lv: 10, max: 1, ask: 8 }; }); if (BASIC[c]) WHERE[c][BASIC[c]] = { p: -1, lv: 1, max: 5 }; }
+const LV = [2, 4, 8], WHERE = {}; for (const c in PATHS) { WHERE[c] = {}; PATHS[c].forEach((p, i) => { p.a.forEach((k, j) => { WHERE[c][k] = { p: i, lv: k === FIRST[c] ? 1 : LV[j], max: 5 }; }); WHERE[c][p.v] = { p: i, lv: 3, max: 3 }; WHERE[c][p.z] = { p: i, lv: 10, max: 1, ask: 8 }; }); if (BASIC[c]) WHERE[c][BASIC[c]] = { p: -1, lv: 1, max: 5 }; }
 export const whereIs = (cls, k) => (WHERE[cls] || {})[k];
 export const spentOn = (C, i) => { const p = (PATHS[C.cls] || [])[i]; return p ? [...p.a, p.v].reduce((n, k) => n + (C.sk[k] || 0), 0) : 0; };
 export const mayLearn = (C, k) => { const w = whereIs(C.cls, k); return !!w && C.lv >= w.lv && (C.sk[k] || 0) < w.max && (!w.ask || spentOn(C, w.p) >= w.ask); };

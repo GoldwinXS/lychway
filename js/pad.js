@@ -1,7 +1,7 @@
 // A controller. What its buttons do, their pictures, and a way to step from one thing to the next on every page.
 import { clamp, min, max, abs, floor, hypot, PI, TAU } from './util.js'; import { size } from './satchel.js'; import { slotsFor } from './loot.js';
 // what a hand can do, in the order it is taught. Any of these can be given another button; Start cannot
-export const DEEDS = [['hit', 'strike: hold it'], ['s0', 'first rite'], ['s1', 'second rite'], ['s2', 'third rite'], ['s3', 'fourth rite'], ['roll', 'roll through blows'], ['use', 'pick up, open, talk'], ['flask', 'red flask: life'], ['vial', 'pale flask: Anima'], ['bag', 'what you carry'], ['rites', 'learn rites'], ['map', 'the map']];
+export const DEEDS = [['hit', 'weapon attack: hold it'], ['s0', 'first rite'], ['s1', 'second rite'], ['s2', 'third rite'], ['s3', 'fourth rite'], ['roll', 'roll through blows'], ['use', 'pick up, open, talk'], ['flask', 'red flask: life'], ['vial', 'pale flask: Anima'], ['bag', 'what you carry'], ['rites', 'learn rites'], ['map', 'the map']];
 export const PAD0 = { hit: 7, s0: 6, s1: 2, s2: 3, s3: 5, roll: 1, use: 0, flask: 4, vial: 13, bag: 15, rites: 14, map: 8 };
 const KEY = { LMB: 'hit', RMB: 's0', Q: 's1', E: 's2', R: 's3', Space: 'roll', F: 'use', 1: 'flask', 2: 'vial', I: 'bag', K: 'rites', M: 'map' }, FIX = { TAKE: 0, BACK: 1, ALT: 2, DROP: 3, LB: 4, RB: 5, P: 9, LS: 'L', RS: 'R', DN: 13 };
 export const NAME = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'the left stick, pressed', 'the right stick, pressed', 'up', 'down', 'left', 'right'];

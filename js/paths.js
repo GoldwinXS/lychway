@@ -6,8 +6,8 @@ export const PATHS = {
   lamp: [{ n: 'Pitch', t: 'Set the ground alight', a: ['brand', 'ditch', 'pyre'], v: 'slowburn', z: 'wildfire' }, { n: 'Glass', t: 'Aim it and let go', a: ['flare', 'lance', 'snuff'], v: 'widewick', z: 'overflow' }, { n: 'Tallow', t: 'Let the candles do it', a: ['wisps', 'saint', 'noon'], v: 'softwax', z: 'oneeach' }],
   sexton: [{ n: 'The Host', t: 'An army of the dead', a: ['raise', 'order', 'unburied'], v: 'muster', z: 'host' }, { n: 'Bones', t: 'Do your own killing', a: ['spears', 'cage', 'shroud'], v: 'marrow', z: 'splinters' }, { n: 'The Grave', t: 'Hold them, sour them, eat them', a: ['grasp', 'sour', 'supper'], v: 'coldground', z: 'opengraves' }],
 };
-// the first rite of each calling: known from the start at rank 1, on no path, and always for hire
-export const BASIC = { bell: 'handbell', crow: 'quill', lamp: 'cinder', sexton: 'nail' };
+// the first spell of the two who throw things: known from the start at rank 1, on no path. The other two begin with what is in their hands
+export const BASIC = { lamp: 'cinder', sexton: 'nail' };
 // what they can do that was learned, the first rite not counted
 export const learnedN = C => Object.keys(C.sk).filter(k => C.sk[k] && k !== BASIC[C.cls]).length;
 // vows. s: what each rank adds to the sums; the last ones do something of their own
@@ -31,13 +31,13 @@ export const BODY = {
 export const BK = ['might', 'haste', 'grit', 'will'], APL = 3;
 // at the third rank each rite offers two ways on. The first is in the rite itself; this is the other
 export const FORK = {
-  handbell: ['heavy', 'Only ahead of you, but half as hard again'], quill: ['heavy', 'One, but it bites half as hard again'], cinder: ['cheap', 'Costs less than half the Anima'], nail: ['mark', 'Whoever it strikes takes a fifth more harm for 4 seconds'],
+  cinder: ['cheap', 'Costs less than half the Anima'], nail: ['mark', 'Whoever it strikes takes a fifth more harm for 4 seconds'],
   toll: ['mark', 'Whoever hears it takes a fifth more harm for 4 seconds'], knell: ['swift', 'Ready again in half the time'], fall: ['swift', 'Ready again in half the time'], rush: ['drain', 'Everyone you run down mends you'], stand: ['heavy', 'What rings back does half as much harm again'], callout: ['drain', 'Mends you twice as much'], reap: ['cheap', 'Costs less than half the Anima'], chain: ['swift', 'Ready again in half the time'], anvil: ['mark', 'Whoever is struck takes a fifth more harm for 4 seconds'],
   feathers: ['crit', 'Critical a quarter more often'], gale: ['cheap', 'Costs less than half the Anima'], murder: ['heavy', 'Four, but they tear half as hard again'], drop: ['drain', 'Everyone you land on mends you'], flurry: ['crit', 'Critical a quarter more often'], scare: ['swift', 'Ready again in half the time'], shroud: ['swift', 'Ready again in half the time'],
   brand: ['heavy', 'One pool, burning half as hard again'], ditch: ['swift', 'Ready again in half the time'], pyre: ['drain', 'Everyone it burns mends you'], flare: ['cheap', 'Costs less than half the Anima'], lance: ['crit', 'Critical a quarter more often'], snuff: ['swift', 'Ready again in half the time'], wisps: ['heavy', 'Three, but they burn half as hard again'], saint: ['heavy', 'One, but its fire is half as strong again'], noon: ['heavy', 'No wider, but it burns half as hard again'],
   raise: ['stout', 'Two, but twice as hard to put down'], order: ['swift', 'Ready again in half the time'], unburied: ['heavy', 'Three, but they hit half as hard again'], spears: ['heavy', 'One line, half as hard again'], cage: ['mark', 'Whoever is inside takes a fifth more harm for 4 seconds'], grasp: ['drain', 'The held feed you while they struggle'], sour: ['drain', 'Mends you for every one that stands in it'], supper: ['feed', 'Your dead eat too, and are made whole'],
 };
-const LV = [2, 4, 8], WHERE = {}; for (const c in PATHS) { WHERE[c] = {}; PATHS[c].forEach((p, i) => { p.a.forEach((k, j) => { WHERE[c][k] = { p: i, lv: LV[j], max: 5 }; }); WHERE[c][p.v] = { p: i, lv: 3, max: 3 }; WHERE[c][p.z] = { p: i, lv: 10, max: 1, ask: 8 }; }); WHERE[c][BASIC[c]] = { p: -1, lv: 1, max: 5 }; }
+const LV = [2, 4, 8], WHERE = {}; for (const c in PATHS) { WHERE[c] = {}; PATHS[c].forEach((p, i) => { p.a.forEach((k, j) => { WHERE[c][k] = { p: i, lv: LV[j], max: 5 }; }); WHERE[c][p.v] = { p: i, lv: 3, max: 3 }; WHERE[c][p.z] = { p: i, lv: 10, max: 1, ask: 8 }; }); if (BASIC[c]) WHERE[c][BASIC[c]] = { p: -1, lv: 1, max: 5 }; }
 export const whereIs = (cls, k) => (WHERE[cls] || {})[k];
 export const spentOn = (C, i) => { const p = (PATHS[C.cls] || [])[i]; return p ? [...p.a, p.v].reduce((n, k) => n + (C.sk[k] || 0), 0) : 0; };
 export const mayLearn = (C, k) => { const w = whereIs(C.cls, k); return !!w && C.lv >= w.lv && (C.sk[k] || 0) < w.max && (!w.ask || spentOn(C, w.p) >= w.ask); };

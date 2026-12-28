@@ -7,7 +7,7 @@ export const CLASSES = {
   sexton: { n: 'Gravedigger', w: 'spear', b: 'pike', m: 'cls_sexton', B: [.98, .99, 1.0], lean: [.26, -.20], base: [.72, .84, .72], turn: -.85, fx: [1.02, .98, .72], c: '#a9c08a', art: 'raise', say: 'You dug the graves. The dead owe you a favour.', does: 'Never fights alone. One of the dead always walks with you, and you can raise more.', how: [['skull', 'The dead fight for you'], ['atk', 'Long reach'], ['life', 'Weaker alone', 1]], hood: [.46, .47, .42], coat: [.50, .54, .52], pass: 'One of the dead follows you' },
 };
 for (const c in CLASSES) { CLASSES[c].rites = PATHS[c].flatMap(p => p.a); CLASSES[c].basic = BASIC[c]; }
-for (const [c, l] of [['bell', ['handbell', 'toll', 'rush', 'reap']], ['crow', ['quill', 'feathers', 'reap', 'drop']], ['lamp', ['cinder', 'brand', 'flare', 'wisps']], ['sexton', ['nail', 'raise', 'spears', 'grasp']]]) CLASSES[c].first = l;
+for (const [c, l] of [['bell', ['toll', 'rush', 'reap', 'chain']], ['crow', ['feathers', 'reap', 'drop', 'chain']], ['lamp', ['cinder', 'brand', 'flare', 'wisps']], ['sexton', ['nail', 'raise', 'spears', 'grasp']]]) CLASSES[c].first = l;
 export const ORDER = ['bell', 'crow', 'lamp', 'sexton'];
 const OLD = { reap: 2, brand: 2, spears: 2, toll: 3, flare: 3, raise: 3, rush: 5, wisps: 5, grasp: 5, chain: 7, pyre: 7, shroud: 7 };
 export const needs = (C, k) => { const c = CLASSES[C.cls]; if (!c) return OLD[k] || 99; const w = whereIs(C.cls, k); return w ? w.lv : 99; };
